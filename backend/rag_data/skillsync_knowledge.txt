@@ -1,0 +1,24 @@
+# SkillSync Training & Technical Skill Development Guide
+
+## Python Backend & Cloud Architecture
+- Python Flask & FastAPI: Best suited for modular, high-concurrency microservices and RESTful API backends. Key components include SQLAlchemy ORM, Pydantic data validation schemas, JWT authorization decorators, and connection pooling.
+- MySQL Database Optimization: High-scale data persistence requires explicit foreign keys, composite indexes on query lookup columns (such as employee_code and user_id), and connection recycle pools.
+- Docker & Containerization: Standardizes deployment environments between developer PCs and production servers. Utilizes multi-stage builds and isolated networking.
+
+## Machine Learning & AI Integration
+- Retrieval-Augmented Generation (RAG): Combines dense vector similarity searches using Sentence Transformers with LLM generative capabilities (such as Groq Llama 3 models).
+- Sentence Transformers (all-MiniLM-L6-v2): Converts unstructured technical documentation and training modules into 384-dimensional dense semantic vectors.
+- ChromaDB Vector Storage: Manages semantic vector embeddings with cosine similarity distance metrics, enabling sub-millisecond retrieval of relevant curriculum and guides.
+
+## Enterprise Project Guidelines & Skill Requirements
+- Project Alpha (Cloud Migration & Microservices):
+  - Primary required competencies: Python (Level 4+), Docker (Level 3+), MySQL Database Architecture (Level 4+).
+  - Recommended learning path: Complete Advanced Python Backend Patterns, Docker in Production workshop, and SME mentoring on Database Indexing.
+- Project Beta (AI-Powered Analytics):
+  - Primary required competencies: Machine Learning (Level 4+), NLP & Transformers (Level 3+), Python (Level 4+).
+  - Recommended learning path: Sentence Transformers Deep Dive, ChromaDB Vector DB Mastery, and Groq LLM orchestration.
+
+## SME (Subject Matter Expert) Mentoring Protocol
+- SMEs conduct dedicated 1-on-1 or cohort training sessions.
+- SMEs schedule sessions and define ordered modules with interactive meeting URLs.
+- After completing all scheduled modules, the SME marks the session as complete, upgrades the participant's validated skill level, and calculates impact metrics based on employee ratings and total people mentored.
