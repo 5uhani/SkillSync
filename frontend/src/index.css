@@ -1,0 +1,255 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: #f7f6fd;
+  scroll-behavior: smooth;
+}
+
+body {
+  color: #171335;
+  font-family: 'Manrope', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'tnum' 1;
+  min-height: 100vh;
+}
+
+h1,
+h2 {
+  font-family: 'Sora', 'Manrope', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: rgba(124, 108, 255, 0.25);
+  color: #171335;
+}
+
+::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(23, 19, 53, 0.16);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid #6c56f0;
+  outline-offset: 2px;
+}
+
+/* Form controls on a light surface */
+input:not([type='range']):not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+  background-color: rgba(23, 19, 53, 0.035);
+  color: #171335;
+}
+input::placeholder,
+textarea::placeholder {
+  color: rgba(23, 19, 53, 0.38);
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(124, 108, 255, 0.18);
+}
+select option {
+  background: #ffffff;
+  color: #171335;
+}
+input[type='range'] {
+  accent-color: #6c56f0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Backdrop — one fixed layer of soft colour behind every page          */
+/* ------------------------------------------------------------------ */
+.cosmos {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(64rem 40rem at 80% -12%, rgba(124, 108, 255, 0.14), transparent 62%),
+    radial-gradient(44rem 34rem at -6% 26%, rgba(47, 230, 166, 0.08), transparent 62%),
+    radial-gradient(50rem 34rem at 104% 104%, rgba(91, 71, 232, 0.1), transparent 62%),
+    #f7f6fd;
+}
+
+/* ------------------------------------------------------------------ */
+/* Components                                                           */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* Frosted glass panel */
+  .card {
+    position: relative;
+    border-radius: 1.25rem;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.72));
+    border: 1px solid rgba(23, 19, 53, 0.08);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      0 24px 50px -32px rgba(23, 19, 53, 0.35);
+  }
+
+  /* Violet-lit panel — used for the one card on a page that should glow */
+  .card-iris {
+    background:
+      radial-gradient(120% 90% at 50% 120%, rgba(124, 108, 255, 0.16), transparent 65%),
+      linear-gradient(180deg, rgba(124, 108, 255, 0.1), rgba(255, 255, 255, 0.85));
+    border-color: rgba(108, 86, 240, 0.25);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      0 30px 60px -34px rgba(91, 71, 232, 0.35);
+  }
+
+  .btn-primary {
+    background: linear-gradient(180deg, #8d7fff 0%, #6b58f5 100%);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 10px 26px -12px rgba(124, 108, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+    box-shadow: 0 14px 34px -12px rgba(124, 108, 255, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  /* Filter chip / tab (inactive + active) */
+  .chip {
+    border: 1px solid rgba(23, 19, 53, 0.1);
+    background: rgba(23, 19, 53, 0.03);
+    color: rgba(23, 19, 53, 0.68);
+    transition: all 0.15s ease;
+  }
+  .chip:hover {
+    border-color: rgba(108, 86, 240, 0.55);
+    color: #171335;
+  }
+  .chip-on {
+    background: linear-gradient(180deg, #8d7fff, #6b58f5);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff;
+    box-shadow: 0 8px 22px -10px rgba(124, 108, 255, 0.6);
+  }
+
+  /* Monogram avatars */
+  .avatar {
+    background: linear-gradient(135deg, #9a8dff, #5b47e8);
+    color: #fff;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  }
+  .avatar-gold {
+    background: linear-gradient(135deg, #ffd479, #d98a1d);
+    color: #1c1206;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  }
+  .avatar-mint {
+    background: linear-gradient(135deg, #6ff5c6, #14b784);
+    color: #04241a;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion — kept to three purposeful moments                            */
+/*   1. chart bars rise once when the dashboard loads                   */
+/*   2. sparklines draw once                                            */
+/*   3. podium cards rise when the person picks a different skill       */
+/* ------------------------------------------------------------------ */
+@keyframes twinkle {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes bar-rise {
+  from {
+    transform: scaleY(0);
+    opacity: 0.2;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes podium-rise {
+  from {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.bar-rise {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: bar-rise 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+.fade-late {
+  animation: fade-in 0.4s ease both;
+  animation-delay: calc(0.6s + var(--i, 0) * 70ms);
+}
+.spark-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.4s 0.15s cubic-bezier(0.3, 0.7, 0.2, 1) forwards;
+}
+.podium-rise {
+  animation: podium-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmos::after,
+  .bar-rise,
+  .fade-late,
+  .podium-rise {
+    animation: none !important;
+  }
+  .spark-draw {
+    animation: none !important;
+    stroke-dashoffset: 0;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
